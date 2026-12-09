@@ -22,9 +22,9 @@ public partial class Identity(ISwiftlyCore core) : BasePlugin(core)
     {
         Runtime.Initialize();
         ConVars.Initialize();
-        Core.GameData.ApplyPatch("CCSPlayerController::m_iCompetitiveRanking1");
-        Core.GameData.ApplyPatch("CCSPlayerController::m_iCompetitiveRanking2");
-        Core.GameData.ApplyPatch("CCSPlayerController::m_iCompetitiveRankType1");
+        Core.GameData.ApplyPatch("CompetitiveRankingPatch");
+        Core.GameData.ApplyPatch("CompetitiveRankingResetPatch");
+        Core.GameData.ApplyPatch("CompetitiveRankTypePatch");
         Core.Event.OnTick += OnTick;
         Core.Event.OnClientSteamAuthorize += OnClientSteamAuthorize;
         Core.GameHooks.Controller.ProcessUsercmds.Pre += OnClientProcessUsercmds;
