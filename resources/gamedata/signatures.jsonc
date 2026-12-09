@@ -5,22 +5,22 @@
   //    and, from a global list of players, its competitive ranking, wins and rank type.
   // 3. The signature starts where the player's ranking is stored in m_iCompetitiveRanking, where
   //    the patch is written.
-  "CCSPlayerController::m_iCompetitiveRanking1": {
+  "CompetitiveRankingPatch": {
     "lib": "server",
     "linux": "44 89 BB ? ? ? ? 48 8B 40 ? 4A 8B 44 F0 ? 44 8B 78 ? 44 3B BB",
     "windows": "89 AF ? ? ? ? 48 8B 0D ? ? ? ? 48 8B 44 D9 ? 8B 68 ? 39 AF ? ? ? ? 74 ? BA ? ? ? ? 48 8D 8F ? ? ? ? 41 B8 ? ? ? ? E8 ? ? ? ? 89 AF ? ? ? ? 48 8B 0D ? ? ? ? 48 8B 44 D9 ? 0F B6 68"
   },
-  // 1. Find the function from CCSPlayerController::m_iCompetitiveRanking1 (see above).
+  // 1. Find the function from CompetitiveRankingPatch (see above).
   // 2. The signature starts where m_iCompetitiveRanking is reset to 0, where the patch is written.
-  "CCSPlayerController::m_iCompetitiveRanking2": {
+  "CompetitiveRankingResetPatch": {
     "lib": "server",
     "linux": "C7 83 ? ? ? ? ? ? ? ? 85 D2 0F 84 ? ? ? ? E9 ? ? ? ? 66 2E 0F 1F 84 00",
     "windows": "44 89 AF ? ? ? ? 44 39 AF ? ? ? ? 74 ? BA ? ? ? ? 48 8D 8F ? ? ? ? 41 B8 ? ? ? ? E8 ? ? ? ? 44 89 AF ? ? ? ? 48 83 C4"
   },
-  // 1. Find the function from CCSPlayerController::m_iCompetitiveRanking1 (see above).
+  // 1. Find the function from CompetitiveRankingPatch (see above).
   // 2. The signature starts where the player's rank type is stored in m_iCompetitiveRankType (a
   //    byte), where the patch is written.
-  "CCSPlayerController::m_iCompetitiveRankType1": {
+  "CompetitiveRankTypePatch": {
     "lib": "server",
     "linux": "44 88 BB ? ? ? ? 48 8B 40",
     "windows": "40 88 AF ? ? ? ? 48 8B 0D"
