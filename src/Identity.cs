@@ -29,10 +29,10 @@ public partial class Identity(ISwiftlyCore core) : BasePlugin(core)
         Core.Event.OnClientSteamAuthorize += OnClientSteamAuthorize;
         Core.GameHooks.Controller.ProcessUsercmds.Pre += OnClientProcessUsercmds;
         Core.GameEvent.HookPre<EventPlayerDisconnect>(OnPlayerDisconnect);
-        Natives.CCSPlayerController_m_iszPlayerName1.AddHook(OnSetPlayerName1);
-        Natives.CCSPlayerController_m_iszPlayerName2.AddHook(OnSetPlayerName2);
-        Natives.CCSPlayerController_m_iszPlayerName3.AddHook(OnSetPlayerName3);
-        Natives.CCSPlayerController_m_iszPlayerName4.AddHook(OnSetPlayerName4);
+        Natives.CBasePlayerController_SetPlayerName.AddHook(OnSetPlayerName);
+        Natives.CBasePlayerController_Reconnect.AddHook(OnReconnect);
+        Natives.CBasePlayerController_Spawn.AddHook(OnSpawn);
+        Natives.CBasePlayerController_ClientSettingsChanged.AddHook(OnClientSettingsChanged);
     }
 
     public override void Unload() { }
