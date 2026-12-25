@@ -73,6 +73,7 @@ public static class IPlayerExtensions
                 if (user.Flags.Length > 0)
                     foreach (var flag in user.Flags)
                         Runtime.Core.Permission.AddPermission(steamId, flag);
+                self.UpdateAvatarAsync(user.Avatar);
                 Runtime.Core.Logger.LogInformation(
                     "Player {Name} (id: {Id}) is authenticated (rating={Rating}, flags={Flags}).",
                     name,
@@ -81,6 +82,23 @@ public static class IPlayerExtensions
                     user.Flags
                 );
             });
+        }
+
+        public async void UpdateAvatarAsync(string? url)
+        {
+            var steamId = self.SteamID;
+            var playerState = self.GetState();
+            var avatar = string.IsNullOrEmpty(url) ? null : await Avatars.FetchAsync(url);
+            Runtime.Core.Scheduler.NextWorldUpdate(() =>
+            {
+                playerState.Avatar = avatar;
+                Avatars.Apply(steamId, avatar);
+            });
+        }
+
+        public void ApplyAvatar()
+        {
+            Avatars.Apply(self.SteamID, self.GetState().Avatar);
         }
 
         public void TrySendRankReveal()

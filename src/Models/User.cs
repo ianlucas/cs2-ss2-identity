@@ -17,4 +17,7 @@ public class User
 
     [JsonPropertyName("flags")]
     public required string[] Flags { get; set; }
+
+    [JsonPropertyName("avatar")]
+    public string? Avatar { get; set; }
 }

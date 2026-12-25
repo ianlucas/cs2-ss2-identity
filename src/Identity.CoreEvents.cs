@@ -33,6 +33,12 @@ public partial class Identity
             }
     }
 
+    public void OnConVarValueChanged(IOnConVarValueChanged @event)
+    {
+        if (@event.ConVarName == "identity_fallback_avatar")
+            Avatars.LoadFallbackAsync();
+    }
+
     public void OnClientSteamAuthorize(IOnClientSteamAuthorizeEvent @event)
     {
         var player = Core.PlayerManager.GetPlayer(@event.PlayerId);

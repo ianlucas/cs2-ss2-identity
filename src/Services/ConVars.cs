@@ -30,6 +30,11 @@ public static class ConVars
         "Override player ratings with their identity rating.",
         true
     );
+    public static readonly IConVar<string> FallbackAvatar = Runtime.Core.ConVar.CreateOrFind(
+        "identity_fallback_avatar",
+        "Avatar for players without one in their identity data. URL or file relative to the csgo directory (64x64 PNG, up to 16 KB).",
+        ""
+    );
 
     public static void Initialize() =>
         RuntimeHelpers.RunClassConstructor(typeof(ConVars).TypeHandle);
