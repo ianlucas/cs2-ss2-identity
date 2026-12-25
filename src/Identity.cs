@@ -26,13 +26,16 @@ public partial class Identity(ISwiftlyCore core) : BasePlugin(core)
         Core.GameData.ApplyPatch("CompetitiveRankingResetPatch");
         Core.GameData.ApplyPatch("CompetitiveRankTypePatch");
         Core.Event.OnTick += OnTick;
+        Core.Event.OnConVarValueChanged += OnConVarValueChanged;
         Core.Event.OnClientSteamAuthorize += OnClientSteamAuthorize;
         Core.GameHooks.Controller.ProcessUsercmds.Pre += OnClientProcessUsercmds;
+        Core.GameEvent.HookPre<EventPlayerConnectFull>(OnPlayerConnectFull);
         Core.GameEvent.HookPre<EventPlayerDisconnect>(OnPlayerDisconnect);
         Natives.CBasePlayerController_SetPlayerName.AddHook(OnSetPlayerName);
         Natives.CBasePlayerController_Reconnect.AddHook(OnReconnect);
         Natives.CBasePlayerController_Spawn.AddHook(OnSpawn);
         Natives.CBasePlayerController_ClientSettingsChanged.AddHook(OnClientSettingsChanged);
+        Avatars.LoadFallbackAsync();
     }
 
     public override void Unload() { }

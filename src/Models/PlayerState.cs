@@ -11,5 +11,6 @@ public class PlayerState
 {
     public bool IsFetching = false;
     public User? Data;
+    public byte[]? Avatar;
     public GameButtonFlags LastPressedButtons = GameButtonFlags.None;
 }
