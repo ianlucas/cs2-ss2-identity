@@ -12,7 +12,7 @@ public static class ConVars
 {
     public static readonly IConVar<string> Url = Runtime.Core.ConVar.CreateOrFind(
         "identity_url",
-        "URL endpoint for fetching player identity data.",
+        "URL endpoint for fetching player identity data. Leave empty to ask the orchestrator of the server, if any.",
         ""
     );
     public static readonly IConVar<bool> IsStrict = Runtime.Core.ConVar.CreateOrFind(

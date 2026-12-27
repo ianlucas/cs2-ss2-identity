@@ -1,5 +1,7 @@
 identity_url ""
-    URL endpoint for fetching player identity data.
+    URL endpoint for fetching player identity data. Leave empty to ask the
+    orchestrator that started the server, if any. The platform then has to
+    answer the question "identity:user".
 
 identity_strict true
     Kick players when their identity data cannot be retrieved.

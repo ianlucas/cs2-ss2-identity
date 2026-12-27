@@ -20,4 +20,7 @@ public class User
 
     [JsonPropertyName("avatar")]
     public string? Avatar { get; set; }
+
+    [JsonPropertyName("avatar_png")]
+    public byte[]? AvatarPng { get; set; }
 }
