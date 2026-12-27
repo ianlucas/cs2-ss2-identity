@@ -61,6 +61,25 @@ public static class Avatars
         }
     }
 
+    public static byte[]? Read(byte[] data, ulong steamId)
+    {
+        try
+        {
+            if (data.Length > MaxBytes)
+                throw new InvalidDataException($"larger than {MaxBytes} bytes.");
+            return Validate(data, $"of player {steamId}");
+        }
+        catch (Exception error)
+        {
+            Runtime.Core.Logger.LogError(
+                "Avatar of player {Id} failed: {Message}",
+                steamId,
+                error.Message
+            );
+            return null;
+        }
+    }
+
     public static void Apply(ulong steamId, byte[]? avatar)
     {
         var table = Runtime.Core.StringTable.FindTable(TableName);

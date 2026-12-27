@@ -40,7 +40,7 @@ public static class IPlayerExtensions
                 steamId
             );
             playerState.IsFetching = true;
-            var user = await Api.FetchUserAsync(steamId);
+            var (user, refusal) = await Api.FetchUserAsync(steamId);
             playerState.Data = user;
             playerState.IsFetching = false;
             Runtime.Core.Scheduler.NextWorldUpdate(() =>
@@ -58,7 +58,7 @@ public static class IPlayerExtensions
                 {
                     if (ConVars.IsStrict.Value)
                         self.Kick(
-                            "Failed to fetch player data.",
+                            refusal ?? "Failed to fetch player data.",
                             ENetworkDisconnectionReason.NETWORK_DISCONNECT_CLIENT_CONSISTENCY_FAIL
                         );
                     return;
@@ -73,7 +73,7 @@ public static class IPlayerExtensions
                 if (user.Flags.Length > 0)
                     foreach (var flag in user.Flags)
                         Runtime.Core.Permission.AddPermission(steamId, flag);
-                self.UpdateAvatarAsync(user.Avatar);
+                self.UpdateAvatarAsync(user);
                 Runtime.Core.Logger.LogInformation(
                     "Player {Name} (id: {Id}) is authenticated (rating={Rating}, flags={Flags}).",
                     name,
@@ -84,11 +84,16 @@ public static class IPlayerExtensions
             });
         }
 
-        public async void UpdateAvatarAsync(string? url)
+        public async void UpdateAvatarAsync(User user)
         {
             var steamId = self.SteamID;
             var playerState = self.GetState();
-            var avatar = string.IsNullOrEmpty(url) ? null : await Avatars.FetchAsync(url);
+            var avatar = user switch
+            {
+                { AvatarPng: { } data } => Avatars.Read(data, steamId),
+                { Avatar: { Length: > 0 } url } => await Avatars.FetchAsync(url),
+                _ => null,
+            };
             Runtime.Core.Scheduler.NextWorldUpdate(() =>
             {
                 playerState.Avatar = avatar;
