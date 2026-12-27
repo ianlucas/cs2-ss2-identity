@@ -18,7 +18,7 @@ public static class Api
     public static bool IsConfigured => IsUrlConfigured || ServerManager.Current != null;
 
     public static async Task<UserResponse> FetchUserAsync(ulong steamId) =>
-        ServerManager.Current is { } serverManager && !IsUrlConfigured
+        ServerManager.Current is IServerManager serverManager && !IsUrlConfigured
             ? await AskUserAsync(serverManager, steamId)
             : new(await GetUserAsync(steamId));
 
