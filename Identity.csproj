@@ -12,7 +12,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="IanLucas.ServerManager" Version="0.1.0" />
+    <PackageReference Include="IanLucas.CSM" Version="0.2.0" />
     <PackageReference
       Include="SwiftlyS2.CS2"
       Version="1.5.2"

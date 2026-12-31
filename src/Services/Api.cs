@@ -15,22 +15,19 @@ public static class Api
 
     private static bool IsUrlConfigured => ConVars.Url.Value.Contains("{userId}");
 
-    public static bool IsConfigured => IsUrlConfigured || ServerManager.Current != null;
+    public static bool IsConfigured => IsUrlConfigured || CSM.Current != null;
 
     public static async Task<UserResponse> FetchUserAsync(ulong steamId) =>
-        ServerManager.Current is IServerManager serverManager && !IsUrlConfigured
-            ? await AskUserAsync(serverManager, steamId)
+        CSM.Current is ICSM csm && !IsUrlConfigured
+            ? await AskUserAsync(csm, steamId)
             : new(await GetUserAsync(steamId));
 
-    private static async Task<UserResponse> AskUserAsync(
-        IServerManager serverManager,
-        ulong steamId
-    )
+    private static async Task<UserResponse> AskUserAsync(ICSM csm, ulong steamId)
     {
         try
         {
             var data = new { steam_id = steamId.ToString() };
-            return new(await serverManager.Ask<User>("identity:user", data));
+            return new(await csm.Ask<User>("identity:user", data));
         }
         catch (QuestionRefusedException refusal)
         {
